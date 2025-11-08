@@ -14,7 +14,7 @@ public partial class User
     public int SmsUserId { get; set; }
 
     [StringLength(100)]
-    public string Username { get; set; } = null;
+    public string? Username { get; set; } = null;
 
     [StringLength(100)]
     public string Email { get; set; } = null!;
@@ -59,5 +59,8 @@ public partial class User
     public int? ModifiedBy { get; set; }
 
     [Column("Modified_Date", TypeName = "datetime")]
+    
     public DateTime? ModifiedDate { get; set; }
+    [Column("Email_Token")]
+    public string? EmailToken { get; set; }
 }
